@@ -69,6 +69,7 @@
 #                          one LOGIN submitted on the head: a review of
 #                          somebody else does not stand in for it, and
 #                          --allow-no-review does not apply
+# Pending and dismissed reviews do not count for gates, merge or wait-review.
 # wait-review polls until LOGIN (an account or an app; "[bot]" is optional)
 #             has submitted a review on SHA, the pull request's head (default
 #             3600 s, one read every 30 s). It is how a project waits for the
@@ -466,7 +467,7 @@ VIEW_JQ='
       [ (if .status == "COMPLETED" and (.conclusion == "SUCCESS" or .conclusion == "NEUTRAL" or .conclusion == "SKIPPED") then "pass" else "open" end),
         .name, (if .status == "COMPLETED" then .conclusion else .status end) ]
     end | "check\t" + (map(tostring) | join("\t"))),
-  (.headRefOid as $h | [ (.reviews // [])[] | select(.commit.oid == $h and .state != "PENDING") ] |
+  (.headRefOid as $h | [ (.reviews // [])[] | select(.commit.oid == $h and .state != "PENDING" and .state != "DISMISSED") ] |
     # A comment does not lift a changes request of the same reviewer (PR #92 review).
     ([ .[] | select(.state != "COMMENTED") ] | group_by(.author.login)[] | max_by(.submittedAt) | "review\t\(.state)\t\(.author.login)"),
     ([ .[] | select(__BY__) ] | max_by(.submittedAt) // empty | "newest\t\(.author.login)", ((.body // "") | split("\n")[] | "body\t" + .)))
