@@ -421,12 +421,23 @@ host; tweak view '.reviews[0].author.login = "rev[bot]"'; gates --reviewer rev -
 eq "a GitHub bot login matches its bare reviewer name" 0 "$EC"
 host; tweak view '.reviews[0].author.login = "revbot"'; gates --reviewer rev
 only "a plain bot ending is part of the login" review
+host; tweak view '.reviews[0].state = "DISMISSED"'; gates
+only "a dismissed review leaves the head unreviewed" review
+gates --reviewer rev --verdict-pattern '^Verdict: approved$'
+only "a dismissed verdict cannot satisfy the named reviewer gate" review
+host; tweak view '.reviews[0].state = "CHANGES_REQUESTED" | .reviews += [.reviews[0] | .state = "DISMISSED" | .submittedAt = "2026-11-13T11:00:00Z"]'; gates
+only "a dismissed review cannot clear an earlier request for changes" review
+host; tweak view '.reviews += [.reviews[0] | .state = "DISMISSED" | .body = "obsolete" | .submittedAt = "2026-11-13T11:00:00Z"]'
+gates --reviewer rev --verdict-pattern '^Verdict: approved$'
+eq "the latest remaining verdict still counts" 0 "$EC"
 
 # ---- 7b. wait-review ------------------------------------------------------------
 echo "# wait-review"
 wr() { OUT=$(PATH="$FAKE:$PATH" GH_FIX="$GH_FIX" YTSTACK_REVIEW_POLL=1 bash "$BIN" -C "$G" wait-review --pr 7 --head "$SHA" "$@" 2>&1); EC=$?; }
 host; wr --by rev --verdict-pattern '^Verdict: approved$'
 eq "the reviewer's review is on the head and matches: exit 0" 0 "$EC"
+host; tweak view '.reviews[0].state = "DISMISSED"'; wr --by rev --timeout 0 --verdict-pattern '^Verdict: approved$'
+eq "wait-review still needs a review after dismissal" 3 "$EC"
 host; tweak view '.reviews[0].body = "Verdict: changes requested"'; wr --by 'rev[bot]' --verdict-pattern '^Verdict: approved$'
 eq "it is there and does not match: exit 1" 1 "$EC"
 host; wr --by app --timeout 2
@@ -459,6 +470,10 @@ hasnt "and gh is not asked to merge" "pr merge" "$(calls)"
 host; tweak view '.statusCheckRollup[0].conclusion = "FAILURE"'; run "$G" merge --pr 7 --at "$SHA"
 eq "a failed check: merge refuses" 1 "$EC"
 hasnt "and gh is not asked to merge" "pr merge" "$(calls)"
+host; tweak view '.reviews[0].state = "DISMISSED"'
+run "$G" merge --pr 7 --at "$SHA" --reviewer rev --verdict-pattern '^Verdict: approved$'
+only "merge refuses a dismissed approval" review
+hasnt "the dismissed approval never reaches the merge call" "pr merge" "$(calls)"
 host; touch "$GH_FIX/merge.fail"; run "$G" merge --pr 7 --at "$SHA"
 eq "the host rejects the pinned merge: fail" 1 "$EC"
 hasnt "nothing is reported as merged" "merged #7" "$OUT"
