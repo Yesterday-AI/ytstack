@@ -474,7 +474,7 @@ VIEW_JQ='
 # view_jq: VIEW_JQ with "the newest review" narrowed to REVIEWER's, if one is set
 view_jq() {
   local by=true
-  [ -z "$REVIEWER" ] || by="(.author.login | sub(\"\\\\[bot\\\\]\$\"; \"\")) == \"$REVIEWER\""
+  [ -z "$REVIEWER" ] || by="(.author.login | rtrimstr(\"[bot]\")) == \"$REVIEWER\""
   printf '%s' "${VIEW_JQ/__BY__/$by}"
 }
 # shortcut: the first 100 review threads; more than that fails the gate instead

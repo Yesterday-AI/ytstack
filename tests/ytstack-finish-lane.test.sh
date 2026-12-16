@@ -417,6 +417,10 @@ only "the named reviewer's own review decides, not a newer one of somebody else"
 host; tweak view '.reviews += [{author: {login: "app"}, state: "COMMENTED", submittedAt: "2026-11-13T09:00:00Z", commit: {oid: .headRefOid}, body: "Verdict: approved"}]'
 gates --reviewer app --verdict-pattern '^Verdict: approved$'
 eq "the named reviewer's review matches: exit 0" 0 "$EC"
+host; tweak view '.reviews[0].author.login = "rev[bot]"'; gates --reviewer rev --verdict-pattern '^Verdict: approved$'
+eq "a GitHub bot login matches its bare reviewer name" 0 "$EC"
+host; tweak view '.reviews[0].author.login = "revbot"'; gates --reviewer rev
+only "a plain bot ending is part of the login" review
 
 # ---- 7b. wait-review ------------------------------------------------------------
 echo "# wait-review"
