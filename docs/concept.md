@@ -328,7 +328,7 @@ Install commands:
 | Service-plugin | Repo | Skill(s) shipped |
 |---|---|---|
 | `agent-calendar` | `Yesterday-AI/agent-calendar` | `agent-calendar` (cron sync, run reports, heartbeats) |
-| `agent-services` | `Yesterday-AI/agent-services` | `add-service` (ArgoCD deployment registry onboarding) |
+| `agent-services` | `Yesterday-AI/cloud-apps` | `add-service` (ArgoCD deployment registry onboarding) |
 | `cloud` | `Yesterday-AI/cloud` | `yesterday-cloud` (K8s + ArgoCD + Infisical operations) |
 | `llm-gateway` | `Yesterday-AI/llm-gateway` | `llm-gateway-client` (OpenAI-compatible client at llm.yester.cloud) |
 | `clawrag` | `Yesterday-AI/clawrag` | `clawrag-api` (RAG Knowledge Base for AI agents) |
