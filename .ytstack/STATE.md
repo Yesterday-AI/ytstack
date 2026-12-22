@@ -1,13 +1,15 @@
 ---
 project: ytstack
 slug: ytstack
-last_updated: 2026-12-16T20:36:21Z
+last_updated: 2026-12-22T16:06:42Z
 current_milestone: none
 active_slice: none
 active_task: none
 ---
 
 # State
+
+**2026-12-22, outside a milestone.** Updated the `oss-project` reference and its optional templates. Preparation preserves pending license decisions and existing access. The workflow examples check a project and preview package contents. They grant no publish permissions. Verify with `bash tests/oss-project.test.sh`. Maintainer review and merge remain open.
 
 **Status (2026-11-16, 0.12.0):** Release of the issue work since 0.11.0, outside any milestone: PRs #77 (#70, artifacts follow their milestone's directory; #86, `teammate-idle` sum), #87 (#72-#76, standing instructions and the operating path), #88 (#75, #76, spec delta in briefs and `finish-lane`, plan-first briefs, `reconcile` task-plan skeletons), #89 (#85, PR watch on own PRs), #90 (#81, #84, progress per phase, lane liveness, worktree inventory, peers), #92 (#91, focus PRs and STALL lines), #93 (#78, escalation policy, question class and context gate), #94 (#82, #83, stale-checkout hooks, coordinator path hints, no PR closes, rotation). The six gstack-derived skills moved their baseline to gstack v1.99.5.0 (no text change). Release PR `chore/release-0.12.0`; merge and tag `v0.12.0` by the maintainer.
 
