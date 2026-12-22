@@ -1,39 +1,15 @@
 ---
-name: Bug Report
-about: Something isn't working as expected
-title: ""
-labels: bug
-assignees: ""
+name: Bug report
+about: Describe a reproducible problem
 ---
 
-## What happened?
+Use invented data. Remove credentials, private links, personal information and raw logs.
+Send security issues privately to {{SECURITY_CONTACT}}.
 
-<!-- Clear description of the bug. -->
+## What happened and what did you expect?
 
-## Expected behavior
+## Steps to reproduce with a small example
 
-<!-- What should have happened instead? -->
+## Version and relevant environment
 
-## Steps to reproduce
-
-1.
-2.
-3.
-
-## Environment
-
-- **OS**: <!-- e.g. macOS 15, Ubuntu 24.04, Windows 11 -->
-- **Node.js**: <!-- e.g. 20.11.0 -->
-- **Package version**: <!-- e.g. 0.1.0 -->
-
-## Relevant config (if applicable)
-
-```json
-
-```
-
-## Error output / logs
-
-```
-
-```
+## Impact and any workaround

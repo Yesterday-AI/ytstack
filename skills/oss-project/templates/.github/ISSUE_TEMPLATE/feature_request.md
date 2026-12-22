@@ -1,23 +1,15 @@
 ---
-name: Feature Request
-about: Suggest a new feature or improvement
-title: ""
-labels: enhancement
-assignees: ""
+name: Feature request
+about: Describe the task and what gets in the way
 ---
 
-## Problem / Motivation
+Use a fictional example without customer data or private links.
+Send security issues privately to {{SECURITY_CONTACT}}.
 
-<!-- What problem does this solve? Why is it needed? -->
+## What are you trying to do?
 
-## Proposed solution
+## What gets in the way today?
 
-<!-- How should it work? Be as specific as possible. -->
+## What would a successful outcome look like?
 
-## Alternatives considered
-
-<!-- Have you considered other approaches? Why is this one better? -->
-
-## Additional context
-
-<!-- Config examples, screenshots, links to related issues, etc. -->
+## Alternatives you have tried

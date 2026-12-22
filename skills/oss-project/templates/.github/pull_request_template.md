@@ -1,37 +1,17 @@
-# Pull Request
+## What changes for the user?
 
-## What does this PR do?
+Link the issue or describe the problem with a synthetic example.
 
-<!-- One-paragraph summary. Link to related issue(s) if applicable. -->
+## What did you verify?
 
-Closes #
+Give reproducible steps, results and any untested environments.
 
-## Changes
+## Risks and rollback
 
--
+Describe any impact on data, permissions, dependencies, licenses or compatibility.
 
-## Checklist
+## Documentation and decisions
 
-- [ ] Typecheck passes
-- [ ] Build passes
-- [ ] Tests pass
-- [ ] Changeset added — skip for docs/CI-only changes
-- [ ] Docs added for new/changed public API
-- [ ] Tests added for new/changed behavior
-- [ ] `CONTEXT.md` updated (if architecture changed)
+Link relevant changes, decisions and release notes. Mention any open decision.
 
-## How was this tested?
-
-<!-- Describe how you verified the change works. -->
-
-## Decision impact
-
-- [ ] No architecture decision impact
-- [ ] Implements existing decision(s): DEC-___
-- [ ] Proposes a new/updated decision (Status: proposed in `DECISIONS.md`)
-
-## Contributor type
-
-- [ ] Human
-- [ ] AI agent
-- [ ] Human + AI collaboration
+Remove credentials, private links and personal data from examples and logs.

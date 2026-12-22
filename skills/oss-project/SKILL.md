@@ -1,9 +1,9 @@
 ---
 name: oss-project
-description: "Reference for scaffolding, polishing and publishing open-source projects with AI-first documentation, governance and CI. Use when starting an OSS package, polishing or publishing an existing repo, setting up AGENTS.md / CONTEXT.md / DECISIONS.md / ROADMAP.md, onboarding AI agents to a codebase, or creating community files (README, LICENSE, CONTRIBUTING, CHANGELOG, issue templates, CI). Not for day-to-day work inside a closed internal repo."
+description: "Prepare, audit or polish a repository for possible open-source publication. Use for license readiness, community files, contribution paths, release safety, README and download-site consistency, including private projects with public binaries. Skip unrelated feature work and routine internal edits."
 metadata:
   tier: core
-  version: 0.1.0
+  version: 0.2.0
   kind: reference
 user-invocable: true
 allowed-tools:
@@ -14,311 +14,69 @@ allowed-tools:
   - Glob
 ---
 
-# OSS Project
-
-Bootstrap, polish, and publish open-source projects with AI-first documentation
-and governance standard. Designed for AI-first development where documentation
-is the primary interface for agent contributors.
-
-> **Origin:** Extracted from a real AI-powered sprite restyling package
-> and generalized as a reusable pattern for rapid PoC shipping.
-
-## Sources & Attribution
-
-| Source | What | URL |
-|--------|------|-----|
-| dec0dOS/amazing-github-template | `.github/` structure, community files, workflows | https://github.com/dec0dOS/amazing-github-template |
-| othneildrew/Best-README-Template | README section conventions | https://github.com/othneildrew/Best-README-Template |
-| anthropics/skills `doc-coauthoring` | Documentation co-authoring workflow | https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring |
-| gitleaks/gitleaks-action | Secrets scanning workflow | https://github.com/gitleaks/gitleaks-action |
-
-## Usage
-
-```bash
-# Scaffold a new project
-/oss-project init --name my-project --lang typescript
-
-# Add missing docs to an existing project
-/oss-project audit --path ./my-project
-
-# Polish an existing repo for open-source publishing
-/oss-project polish --path ./my-project
-```
-
-## What It Creates
-
-```
-my-project/
-├── AGENTS.md              # AI agent entry point (build, conventions, gotchas)
-├── CONTEXT.md             # Static architecture overview + reading order
-├── CONTRIBUTING.md        # Dev workflow, code style, testing philosophy
-├── DECISIONS.md           # Architecture Decision Log (DEC-001, DEC-002, ...)
-├── ROADMAP.md             # Priorities with acceptance criteria
-├── README.md              # Product-level docs with badges
-├── CHANGELOG.md           # Keep a Changelog format, populated from git history
-├── CODE_OF_CONDUCT.md     # Contributor Covenant
-├── SECURITY.md            # Vulnerability reporting
-├── RELEASING.md           # Release runbook (Changesets)
-├── LICENSE                # MIT (default)
-├── .editorconfig          # Consistent formatting across editors
-├── .gitattributes         # Line-ending normalization
-├── .nvmrc / .node-version # Node.js version pinning (if applicable)
-├── .github/
-│   ├── workflows/
-│   │   ├── ci.yml         # Build + typecheck + test + Gitleaks secret detection
-│   │   └── release.yml    # Changesets auto-release + npm publish with provenance
-│   ├── ISSUE_TEMPLATE/
-│   │   ├── bug_report.md  # Structured bug report (env, repro steps, logs)
-│   │   └── feature_request.md  # Problem → solution → alternatives
-│   └── pull_request_template.md  # Checklist + decision impact + contributor type
-└── ...
-```
-
-All templates are in `templates/` and use `{{PLACEHOLDER}}` syntax for project-specific values.
-
-### README Best Practices (Baked In)
-
-The README template follows current OSS best practices:
-- **Centered header** with project name + one-line description
-- **Badge row** (npm version, license, TypeScript, CI status)
-- **"How It Works"** -- visual pipeline diagram before any details
-- **Feature list** with emoji markers for scannability
-- **Install + Quick Start** -- copy-pasteable within 30 seconds
-- **Environment variables table** -- not buried in prose
-- **CLI reference table** -- command + description, no walls of text
-- **Programmatic usage** -- import example for library consumers
-- **CI & Security section** -- signals trust and professionalism
-- **Roadmap link** -- points to ROADMAP.md (single source of truth)
-- **Contributing link** -- split by audience (AI agents → AGENTS.md, humans → CONTRIBUTING.md)
-- **Footer** with npm + GitHub + Issues links
-
-**README rules:**
-- Lead with what, not how. First sentence = value proposition.
-- Badges: only include meaningful ones (CI status, version, license). No vanity badges.
-- Code examples must be copy-pasteable and working.
-- No "Table of Contents" for READMEs under 200 lines.
-- Prefer a visual (screenshot, diagram, GIF) if the project has UI.
-
-### CHANGELOG (Keep a Changelog)
-
-```markdown
-# Changelog
-
-All notable changes to this project will be documented in this file.
-
-The format is based on [Keep a Changelog](https://keepachangelog.com/),
-and this project adheres to [Semantic Versioning](https://semver.org/).
-
-## [Unreleased]
-
-### Added
-- Initial public release
-```
-
-**Rules:** Populate from actual git history -- don't invent entries. Group by: Added, Changed, Deprecated, Removed, Fixed, Security. Link version headers to GitHub compare URLs when possible.
+# Preparing a repository for open source
 
-### Additional Files (Always Include)
+Treat source access, permission to reuse the code, distribution of builds and deployment of a website as separate decisions. A team can offer free downloads, keep the source private and postpone choosing a license.
 
-#### .editorconfig
-```ini
-root = true
+## Scope of the request
 
-[*]
-end_of_line = lf
-insert_final_newline = true
-trim_trailing_whitespace = true
-charset = utf-8
+| Request | What to deliver |
+| --- | --- |
+| Audit | Read-only findings with evidence, affected files and concrete next actions. Keep drafts and changes out of the repository. |
+| Prepare or polish | Improve the requested files and check them against the product. Preserve current visibility, release triggers, license terms and access rules. Identify decisions still needed. |
+| Start a project | Choose only the templates that serve the actual audience and toolchain. Leave unconfirmed license, distribution and governance choices open. |
+| Publish | Identify the exact target, version, audience and permissions covered by the request. Verify the release conditions and execute only the authorized steps. Check what recipients can actually access. |
 
-[*.{js,ts,jsx,tsx,json,yml,yaml,md}]
-indent_style = space
-indent_size = 2
+Honor decisions already supplied. If a rights holder defers a license choice, skip that decision and continue the other preparation. Never infer permission to open a repository, change rights, transfer ownership, deploy a site, send a message or publish to a registry from a request to prepare files.
 
-[Makefile]
-indent_style = tab
-```
+## Evidence before changing files
 
-#### .gitattributes
-```
-* text=auto eol=lf
-```
+- Follow project instructions. Inventory existing community files in the root, `.github/`, `docs/` and organization defaults. Read manifests, lockfiles, release scripts, CI, existing project records and the current site. Check the working tree for overlapping edits.
+- Trace a real path from discovery to a first successful use. Distinguish an installed CLI, a desktop installer and a library. Distinguish a release from a CI artifact that expires or requires sign-in.
+- Check command names and supported versions against the actual code and runner configuration. Use the existing package manager, language and test conventions. Keep a working process intact unless the request covers changing it.
+- Trace public claims back to a tag, a build or a reproducible check. Preserve useful examples, old links and technical detail when shortening an existing README. Keep a short entry point with links to deeper guides.
 
-#### .nvmrc / .node-version (Node.js projects)
-Pin the runtime version to match the project's target.
+## Licenses and distribution
 
-### CI Pipeline (Security-First)
+**Own work.** Inspect the license text, file headers, package metadata, exceptions and contributor agreements. Preserve existing grants. Record conflicting evidence instead of replacing it. For unlicensed work, omit license badges and claims of open-source status. When authorized, use the exact approved text, correct holders, years and scope. Check metadata against the [SPDX license list](https://spdx.org/licenses/). Consult [GitHub's licensing guidance](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository).
 
-The CI template includes:
-- **Build + Typecheck** -- catches type errors before merge
-- **Gitleaks secret detection** -- scans full git history for leaked API keys, tokens, passwords
-- **Release automation** -- Changesets creates release PRs, publishes to npm with provenance
-- **Branch protection ready** -- designed for required status checks on `main`
+**Third-party material.** Inspect what ships in each build and what the app downloads later. Cover vendored code, native binaries, transitive runtime packages, modified files, fonts, media, models and example data. Record component, version or revision, origin, modifications, terms, required notices and their delivered location. Check source offers, patches, rebuild or replacement requirements where applicable. Open the actual archive and follow the source links. Separate build-tool advisories from runtime findings. Flag uncertain ownership or obligations for a qualified reviewer without issuing legal clearance.
 
-## Core Principles
+**Visibility.** Before a private repository becomes public, examine branches, tags, history, contributor identities, infrastructure details, issues, PRs, logs, attachments, release assets, wikis and linked services. Scan for secrets and personal data. Report paths and categories without reproducing sensitive values. A clean scan covers only what it inspected. If something leaked, arrange revocation or rotation before any separately authorized history rewrite. Check [visibility consequences](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility) and the project's publication authority.
 
-### 1. AGENTS.md Is The Front Door
+## Files people use
 
-Every AI agent starts here. It must contain:
-- Build & test commands (copy-pasteable)
-- Architecture overview (10 files or less)
-- Code conventions (strict, no ambiguity)
-- Key decisions summary (with links to DECISIONS.md)
-- Gotchas (things that will waste an agent's time)
-- Reading order for deeper context
+Use the [README starter](templates/README.md.tmpl) as an outline. Write the first useful result, requirements, installation, one working example with expected output, support, contribution path and accurate license status. Only show badges that resolve for the intended audience. Match the project's voice. For an existing site, align the name, version, screenshots, permissions, support and license information. Do not copy private URLs into a public page.
 
-**Rule:** If an agent can't orient itself from AGENTS.md alone, it's incomplete.
+| Need | Useful content |
+| --- | --- |
+| Contributions | `CONTRIBUTING.md` with reproducible setup, tests, branch and review expectations. Explain who may contribute while access is limited. |
+| Confidential reports | `SECURITY.md` with a confirmed private channel, supported versions or a stated support boundary and redaction guidance. Verify that private reporting is enabled before advertising it. |
+| Participation | `CODE_OF_CONDUCT.md` with expectations, contacts and a realistic handling process. Keep attribution and license terms for any adopted text. |
+| Change history | `CHANGELOG.md` based on real tags and user-visible changes. Distinguish unreleased work. Preserve the existing format or consult [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). |
+| Distribution | `RELEASING.md` with build, review, signing, packaging, versioning, verification and rollback steps. State which checks require a person or hardware. |
+| Reports and review | Adapt the [bug](templates/.github/ISSUE_TEMPLATE/bug_report.md), [feature](templates/.github/ISSUE_TEMPLATE/feature_request.md) and [PR](templates/.github/pull_request_template.md) examples. Request synthetic reproductions and identify a private path for sensitive material. |
 
-### 2. Documentation As Interface
+For a small tool, one good page can cover several needs. Prefer the project's existing decisions and roadmap over a second copy. The optional [agent guide](templates/AGENTS.md.tmpl), [architecture](templates/CONTEXT.md.tmpl), [decision log](templates/DECISIONS.md.tmpl) and [roadmap](templates/ROADMAP.md.tmpl) suit projects that need distinct entry points. Keep agent instructions specific to the repository. Document ownership, constraints, key paths, verification commands, failure modes and any real approval boundaries. A proposal remains a proposal until the project's decision maker accepts it.
 
-In AI-first development, docs are not afterthoughts -- they are the API.
+Replace each `{{PLACEHOLDER}}` in generated files with verified content or omit the section. Check rendered examples, headings and relative links. There is no generator or automatic language detection in this reference.
 
-| File | Purpose | Update Frequency |
-|------|---------|------------------|
-| `AGENTS.md` | Agent entry point | Every architecture change |
-| `CONTEXT.md` | Static background | Rarely (module map changes) |
-| `DECISIONS.md` | Living decision log | Every non-trivial decision |
-| `ROADMAP.md` | Priorities + acceptance criteria | When items change status |
-| `CONTRIBUTING.md` | Dev workflow + testing | When process changes |
+## CI and release safety
 
-**Rule:** Inline TSDoc in source files is the source of truth for implementation.
-Markdown docs are for orientation and decisions.
+Check permissions and triggers before suggesting a workflow. Preserve working tests, security scans and protected environments. Run untrusted PR code with read-only permissions and without secrets. Pin third-party actions to verified commit IDs. Check that the selected versions and runtimes are still supported. Use [GitHub's secure use reference](https://docs.github.com/en/actions/reference/security/secure-use).
 
-### 3. Lean Governance (Founder Mode)
+The [CI example](templates/.github/workflows/ci.yml) assumes a Node project with `.nvmrc`, a pinned pnpm `packageManager`, a lockfile and working typecheck, test and build scripts. The [manual package check](templates/.github/workflows/release.yml) lists candidate npm package files without releasing them. Neither example applies to every project. Only install workflows within the requested scope. Validate them with the target repository's tools.
 
-For early-stage projects:
+For authorized publication, verify the registry and package owner, version availability, license and included files before upload. Use a protected release job limited to the required permissions. Prefer [trusted publishing for npm](https://docs.npmjs.com/trusted-publishers/) where available. Claim signatures or provenance only after checking the released artifacts.
 
-```markdown
-## Governance
+## Evidence for the handoff
 
-- **Owner / decision authority**: @<founder>
-- **AI implementation agent**: @<agent>
+| Surface | Evidence to collect |
+| --- | --- |
+| Fresh checkout | Follow the documented setup and test path on supported systems. Report skipped checks and reasons. |
+| Package | Inspect the actual file list, install in isolation and run the documented example. Check required notices and absence of credentials and personal data. |
+| Website | Test the intended audience with and without authentication as appropriate. For public downloads check final URL, file type, size and digest against the reviewed release. A login page can return HTTP 200. |
+| Platform selection | Test supported systems, mobile, unknown and JavaScript disabled. Keep alternative downloads visible. A browser's OS hint alone cannot reliably identify the CPU. |
+| Repository | Verify documentation links, issue templates, private reporting, CI results for the current commit and effective visibility. |
 
-Decision rules:
-- Non-trivial changes require a DEC-xxx entry in DECISIONS.md
-- New decisions start as `Status: proposed`
-- Only @<founder> marks decisions as `accepted`
-```
-
-Scale governance only when the project demands it. Don't cargo-cult.
-
-### 4. Decision Log Format
-
-Every architecture decision gets a structured entry:
-
-```markdown
-## DEC-001: <Title>
-
-- **Status**: proposed | accepted | superseded
-- **Date**: YYYY-MM-DD
-- **Owner**: @<founder>
-- **Proposed-by**: @<agent-or-human>
-- **Accepted-by**: (pending)
-- **Decision**: <one sentence>
-- **Rationale**: <why this over alternatives>
-- **Supersedes**: DEC-00Y (optional)
-- **Affected modules**:
-    - `src/...`
-```
-
-**Rule:** Every PR must declare decision impact (none / implements existing / proposes new).
-
-### 5. Roadmap With Teeth
-
-Every roadmap item must have:
-- **Priority** (High / Medium / Low)
-- **Status** (Not started / In progress / Done)
-- **Why** -- the problem it solves
-- **Constraints** -- non-negotiable boundaries
-- **Approach** -- high-level how
-- **Acceptance criteria** -- measurable definition of done
-
-Vague roadmap items ("improve performance") are not allowed.
-
-### 6. Tests As Specification
-
-```
-Tests serve two purposes:
-1. Verify correctness
-2. Specify behavior for the next agent
-```
-
-An agent reading tests should understand what the code is supposed to do.
-No manual verification steps. Everything automatable.
-
-### 7. PR Checklist (Enforced)
-
-Every PR:
-- [ ] `typecheck` -- zero errors
-- [ ] `build` -- compiles clean
-- [ ] `test` -- all pass
-- [ ] Changeset added (unless docs-only)
-- [ ] TSDoc on new/changed public API
-- [ ] Tests for new/changed behavior
-- [ ] Decision impact declared
-
-## Phase 3: Repo Description & Tags
-
-**After all files are created**, output (NOT as a file -- print to the user) a suggested:
-
-```
-Description: <one-liner, max 350 chars -- what it does + key differentiator>
-
-Topics/Tags:
-  - <tag1>
-  - <tag2>
-  - ...
-  (6-12 tags: include language, framework, domain, and discoverability terms)
-
-Website: <docs URL or homepage if applicable>
-```
-
-**Tag rules:**
-- Always include: primary language (e.g., `typescript`), framework (e.g., `react`), project type (e.g., `cli`, `library`, `framework`)
-- Add domain tags (e.g., `ai`, `devtools`, `automation`)
-- Use lowercase, hyphenated format
-- 6-12 tags total
-
-## Audit Mode
-
-When running on an existing project, the skill checks for:
-
-1. ❓ Missing `AGENTS.md` → Generate from source analysis
-2. ❓ Missing `CONTEXT.md` → Generate architecture overview
-3. ❓ Missing `DECISIONS.md` → Create with governance template
-4. ❓ Missing `ROADMAP.md` → Create with priority template
-5. ❓ Missing `CONTRIBUTING.md` → Generate from detected toolchain
-6. ❓ Missing `CHANGELOG.md` → Generate from git history
-7. ❓ Missing CI workflows → Generate based on language/framework
-8. ❓ Missing PR template → Add standard template
-9. ❓ Missing issue templates → Add bug + feature templates
-10. ❓ Missing `.editorconfig` → Add standard config
-11. ❓ Missing `.gitattributes` → Add line-ending normalization
-
-## Language Support
-
-Templates auto-detect and adapt to:
-
-| Language | Build | Test | Lint | Package Manager |
-|----------|-------|------|------|-----------------|
-| TypeScript | `tsc` | `vitest` | strict mode | `pnpm` |
-| Python | `uv build` | `pytest` | `ruff` | `uv` |
-| Rust | `cargo build` | `cargo test` | `clippy` | `cargo` |
-| Go | `go build` | `go test` | `golangci-lint` | `go mod` |
-
-## Philosophy
-
-> "Es zählt nicht, wer den schönsten Code schreibt.
-> Es zählt, wer die meisten Menschen inspiriert."
-> -- a wise co-founder
-
-This skill exists because shipping 10 well-documented PoCs beats
-one undocumented monolith. Every new project deserves a clean start
-with the right structure from day one.
-
-### Polish Principles
-
-1. **Don't over-document** -- A 50-line CLI doesn't need SECURITY.md and 4 issue templates. Scale documentation to project size.
-2. **Real content only** -- Never leave `[TODO]` or `Lorem ipsum`. Either fill it in from the codebase or skip the section.
-3. **Badges must work** -- Only add badges for things that are actually set up (CI, npm, license).
-4. **Match the project's voice** -- A fun side project gets casual tone; an enterprise library gets professional tone.
-5. **Git history is truth** -- Populate CHANGELOG from actual commits, not imagination.
-6. **Ask when uncertain** -- License choice, project name, target audience -- ask the user rather than guessing.
+Report what changed, what passed, what remains unverified and what is actually live. Distinguish blockers to a particular release from other work that can proceed. For a requested repository description, topics or website field, base suggestions on demonstrated functionality. Change host settings only when authorized.
